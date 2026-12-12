@@ -1,0 +1,257 @@
+===== 5.2 Configure Git and create a local repository =====
+Initialized empty Git repository in /home/ubuntu/.t3/scratch/2026-12-12-project-4-operating-systems-261212-b050fb6e/OS_Project/.git/
+user.name=Khaled Moayad
+user.email=94354651+khaledmoayad@users.noreply.github.com
+
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	README.md
+	evidence/
+	subproject1/
+	subproject2/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+--- Commit 1: Subproject 1 ---
+A  .gitignore
+A  subproject1/DEMO_COMMANDS.md
+A  subproject1/evidence/01_directory_management.log
+A  subproject1/evidence/02_search_text_processing.log
+A  subproject1/evidence/03_permissions_user_group.log
+A  subproject1/evidence/04_system_info.log
+A  subproject1/evidence/05_backup_restore.log
+A  subproject1/evidence/06_menu_driven.log
+A  subproject1/evidence/run_all_subproject1.log
+A  subproject1/scripts/01_directory_management.sh
+A  subproject1/scripts/02_search_text_processing.sh
+A  subproject1/scripts/03_permissions_user_group.sh
+A  subproject1/scripts/04_system_info.sh
+A  subproject1/scripts/05_backup_restore.sh
+A  subproject1/scripts/06_menu_driven.sh
+?? README.md
+?? evidence/
+?? subproject2/
+[main (root-commit) 0f74b41] Add Subproject 1: six Bash scripts for Linux administration tasks
+ 15 files changed, 1826 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 subproject1/DEMO_COMMANDS.md
+ create mode 100644 subproject1/evidence/01_directory_management.log
+ create mode 100644 subproject1/evidence/02_search_text_processing.log
+ create mode 100644 subproject1/evidence/03_permissions_user_group.log
+ create mode 100644 subproject1/evidence/04_system_info.log
+ create mode 100644 subproject1/evidence/05_backup_restore.log
+ create mode 100644 subproject1/evidence/06_menu_driven.log
+ create mode 100644 subproject1/evidence/run_all_subproject1.log
+ create mode 100755 subproject1/scripts/01_directory_management.sh
+ create mode 100755 subproject1/scripts/02_search_text_processing.sh
+ create mode 100755 subproject1/scripts/03_permissions_user_group.sh
+ create mode 100755 subproject1/scripts/04_system_info.sh
+ create mode 100755 subproject1/scripts/05_backup_restore.sh
+ create mode 100755 subproject1/scripts/06_menu_driven.sh
+
+--- Commit 2: Subproject 2 ---
+[main f8f334f] Add Subproject 2: grade calculator in Python, C, C++, Java and Bash
+ 8 files changed, 613 insertions(+)
+ create mode 100644 subproject2/README_PROGRAMS.md
+ create mode 100644 subproject2/evidence/DEMO_COMMANDS.md
+ create mode 100644 subproject2/evidence/run_all_programs.log
+ create mode 100755 subproject2/programs/bash/script.sh
+ create mode 100644 subproject2/programs/c/main.c
+ create mode 100644 subproject2/programs/cpp/main.cpp
+ create mode 100644 subproject2/programs/java/Main.java
+ create mode 100644 subproject2/programs/python/main.py
+
+===== 5.3 Track and review changes (git diff) =====
+$ git status
+ M subproject1/DEMO_COMMANDS.md
+?? README.md
+?? evidence/
+$ git diff
+diff --git a/subproject1/DEMO_COMMANDS.md b/subproject1/DEMO_COMMANDS.md
+index 3a2383c..0761324 100644
+--- a/subproject1/DEMO_COMMANDS.md
++++ b/subproject1/DEMO_COMMANDS.md
+@@ -120,3 +120,5 @@ Individual evidence logs:
+ ./scripts/05_backup_restore.sh 2>&1 | tee evidence/05_backup_restore.log
+ printf '1\n2\n0\n' | ./scripts/06_menu_driven.sh 2>&1 | tee evidence/06_menu_driven.log
+ ```
++
++Verified by re-running every script and program on Ubuntu (see evidence logs).
+[main 9901977] Document verified re-run of all scripts and programs
+ 1 file changed, 2 insertions(+)
+
+--- Commit 4: project README ---
+[main 86f1531] Add project README with layout and quick start
+ 1 file changed, 76 insertions(+)
+ create mode 100644 README.md
+
+$ git log --oneline
+86f1531 Add project README with layout and quick start
+9901977 Document verified re-run of all scripts and programs
+f8f334f Add Subproject 2: grade calculator in Python, C, C++, Java and Bash
+0f74b41 Add Subproject 1: six Bash scripts for Linux administration tasks
+
+===== 5.5 Branching: create branch, change, commit =====
+$ git checkout -b conflict-demo
+Switched to a new branch 'conflict-demo'
+$ git diff (branch change)
+diff --git a/README.md b/README.md
+index 13e4a3e..40eb01b 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Operating Systems Project — Linux System Administration, Automation, and Development Environment
+ 
+-Project status: Draft
++Project status: Under instructor review
+ 
+ Ubuntu Linux project with two subprojects:
+ 
+[conflict-demo 8cd99e9] Update project status to under instructor review
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+===== Change the SAME line differently on main =====
+$ git checkout main
+Switched to branch 'main'
+[main 2f1f4b9] Update project status to ready for demonstration
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+===== Merge the branch into main (expect a conflict) =====
+$ git merge conflict-demo
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+merge exit code: 1
+
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+--- README.md status area with conflict markers ---
+2-
+3-<<<<<<< HEAD
+4:Project status: Ready for demonstration
+5-=======
+6:Project status: Under instructor review
+7->>>>>>> conflict-demo
+8-
+9-Ubuntu Linux project with two subprojects:
+10-
+11-1. **Subproject 1 — Linux command-line management and automation** (`subproject1/`)
+12-   Six Bash scripts covering directory/file management, searching and text
+3:<<<<<<< HEAD
+5:=======
+7:>>>>>>> conflict-demo
+
+===== Resolve the conflict =====
+Edited README.md: kept both meanings -> 'Ready for demonstration (pending instructor review)'
+3:Project status: Ready for demonstration (pending instructor review)
+$ git add README.md && git commit (completes the merge)
+[main b7efa4e] Merge conflict-demo branch and resolve status line conflict
+
+$ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git log --oneline --graph --all
+*   b7efa4e Merge conflict-demo branch and resolve status line conflict
+|\  
+| * 8cd99e9 Update project status to under instructor review
+* | 2f1f4b9 Update project status to ready for demonstration
+|/  
+* 86f1531 Add project README with layout and quick start
+* 9901977 Document verified re-run of all scripts and programs
+* f8f334f Add Subproject 2: grade calculator in Python, C, C++, Java and Bash
+* 0f74b41 Add Subproject 1: six Bash scripts for Linux administration tasks
+
+===== 5.4 Connect to GitHub: remote, push =====
+$ git remote -v
+origin	https://github.com/khaledmoayad/operating-systems-project-261212.git (fetch)
+origin	https://github.com/khaledmoayad/operating-systems-project-261212.git (push)
+$ git push -u origin main
+To https://github.com/khaledmoayad/operating-systems-project-261212.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ git push origin conflict-demo
+remote: 
+remote: Create a pull request for 'conflict-demo' on GitHub by visiting:        
+remote:      https://github.com/khaledmoayad/operating-systems-project-261212/pull/new/conflict-demo        
+remote: 
+To https://github.com/khaledmoayad/operating-systems-project-261212.git
+ * [new branch]      conflict-demo -> conflict-demo
+
+===== 5.4 Clone and pull demonstration =====
+$ git clone https://github.com/khaledmoayad/operating-systems-project-261212.git
+Cloning into '/tmp/opencode/os_clone_test'...
+
+--- contents of the fresh clone ---
+README.md
+subproject1
+subproject2
+
+--- git log inside the clone ---
+b7efa4e Merge conflict-demo branch and resolve status line conflict
+2f1f4b9 Update project status to ready for demonstration
+8cd99e9 Update project status to under instructor review
+86f1531 Add project README with layout and quick start
+9901977 Document verified re-run of all scripts and programs
+
+--- run one script + one program FROM THE CLONE (proves the pushed code works) ---
+      1 cherry
+
+02_search_text_processing.sh finished successfully.
+Student Grade Average Calculator
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76.00
+Result: Pass
+
+$ git pull (in the original repo, already up to date)
+fatal: not a git repository (or any of the parent directories): .git
+$ git status
+fatal: not a git repository (or any of the parent directories): .git
+
+--- pull + status rerun in the repository folder ---
+$ git pull
+Already up to date.
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git log --oneline --graph --all
+*   b7efa4e Merge conflict-demo branch and resolve status line conflict
+|\  
+| * 8cd99e9 Update project status to under instructor review
+* | 2f1f4b9 Update project status to ready for demonstration
+|/  
+* 86f1531 Add project README with layout and quick start
+* 9901977 Document verified re-run of all scripts and programs
+* f8f334f Add Subproject 2: grade calculator in Python, C, C++, Java and Bash
+* 0f74b41 Add Subproject 1: six Bash scripts for Linux administration tasks
