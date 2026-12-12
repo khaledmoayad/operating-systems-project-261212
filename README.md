@@ -1,6 +1,6 @@
 # Operating Systems Project — Linux System Administration, Automation, and Development Environment
 
-Project status: Draft
+Project status: Ready for demonstration
 
 Ubuntu Linux project with two subprojects:
 
