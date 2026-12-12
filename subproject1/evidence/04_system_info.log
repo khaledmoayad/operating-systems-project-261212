@@ -1,0 +1,66 @@
+=== 04 - System Information ===
+Report will be saved to: ./output/system_info_20261212_100734.txt
+
+--- whoami - current username ---
+ubuntu
+
+--- date - current date and time ---
+Sat Dec 12 10:07:34 UTC 2026
+
+--- hostname - computer name ---
+myvps-495943
+
+--- pwd - current working directory ---
+/home/ubuntu/.t3/scratch/2026-12-12-project-4-operating-systems-261212-b050fb6e/OS_Project/subproject1
+
+--- uname -a - kernel and OS info (all) ---
+Linux myvps-495943 6.8.0-1068-oracle #72~22.04.1-Ubuntu SMP Fri Nov 13 22:21:09 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+
+--- uname -r - kernel release/version only ---
+6.8.0-1068-oracle
+
+--- uptime - how long the system has been running ---
+ 10:07:34 up 7 days, 15:05,  1 user,  load average: 0.55, 1.24, 1.55
+
+--- df -h - disk space, human-readable ---
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.4G  5.1M  2.4G   1% /run
+efivarfs        256K  4.6K  252K   2% /sys/firmware/efi/efivars
+/dev/sda1       194G  183G   12G  95% /
+tmpfs            12G     0   12G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/sda15       98M  6.3M   92M   7% /boot/efi
+tmpfs           2.4G   44K  2.4G   1% /run/user/1001
+
+--- free -h - memory (RAM), human-readable ---
+               total        used        free      shared  buff/cache   available
+Mem:            23Gi       8.6Gi       3.0Gi       1.0Gi        11Gi        13Gi
+Swap:             0B          0B          0B
+
+--- ps aux - all running processes (first 20 lines on screen, all in report) ---
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.0 169232 12456 ?        Ss   Dec04   0:59 /lib/systemd/systemd --system --deserialize 125
+root           2  0.0  0.0      0     0 ?        S    Dec04   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    Dec04   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-rcu_g]
+root           5  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-rcu_p]
+root           6  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-slub_]
+root           7  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-netns]
+root           9  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/0:0H-events_highpri]
+root          12  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-mm_pe]
+root          13  0.0  0.0      0     0 ?        I    Dec04   0:00 [rcu_tasks_rude_kthread]
+root          14  0.0  0.0      0     0 ?        I    Dec04   0:00 [rcu_tasks_trace_kthread]
+root          15  0.0  0.0      0     0 ?        S    Dec04   1:38 [ksoftirqd/0]
+root          16  0.0  0.0      0     0 ?        I    Dec04  10:24 [rcu_sched]
+root          17  0.0  0.0      0     0 ?        S    Dec04   0:07 [migration/0]
+root          18  0.0  0.0      0     0 ?        S    Dec04   0:00 [idle_inject/0]
+root          19  0.0  0.0      0     0 ?        S    Dec04   0:00 [cpuhp/0]
+root          20  0.0  0.0      0     0 ?        S    Dec04   0:00 [cpuhp/1]
+root          21  0.0  0.0      0     0 ?        S    Dec04   0:00 [idle_inject/1]
+root          22  0.0  0.0      0     0 ?        S    Dec04   0:07 [migration/1]
+
+--- End of report ---
+Saved full report to: ./output/system_info_20261212_100734.txt
+-rw-rw-r-- 1 ubuntu ubuntu 157K Dec 12 10:07 ./output/system_info_20261212_100734.txt
+
+04_system_info.sh finished successfully.

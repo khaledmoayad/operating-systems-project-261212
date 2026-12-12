@@ -1,0 +1,54 @@
+=== 03 - Permissions, Users and Groups ===
+
+--- Current user information ---
+whoami  (my username): ubuntu
+id      (user id + group ids): uid=1001(ubuntu) gid=1001(ubuntu) groups=1001(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),119(netdev),120(lxd),999(docker)
+groups  (my groups): ubuntu adm dialout cdrom floppy sudo audio dip video plugdev netdev lxd docker
+who     (who is logged in):
+users   (usernames logged in):
+
+Creating test files in ./demo_data/permissions_demo ...
+Created: sample.txt, test_script.sh
+
+--- BEFORE any chmod ---
+total 8
+-rw-rw-r-- 1 ubuntu ubuntu 38 Dec 12 10:07 sample.txt
+-rw-rw-r-- 1 ubuntu ubuntu 44 Dec 12 10:07 test_script.sh
+
+--- Example 1: chmod 644 (rw- r-- r--) - a normal text file ---
+
+chmod 644 ./demo_data/permissions_demo/sample.txt
+-rw-r--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 2: chmod 755 (rwx r-x r-x) - an executable script ---
+
+chmod 755 ./demo_data/permissions_demo/test_script.sh
+-rwxr-xr-x 1 ubuntu ubuntu 44 Dec 12 10:07 ./demo_data/permissions_demo/test_script.sh
+
+--- Example 3: chmod +x - add execute for everyone ---
+-rwxr-xr-x 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 4: chmod u+x - add execute for the owner only ---
+-rwxr--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 5: chmod 600 (rw- --- ---) - private file ---
+
+chmod 600 ./demo_data/permissions_demo/private.txt
+-rw------- 1 ubuntu ubuntu 15 Dec 12 10:07 ./demo_data/permissions_demo/private.txt
+
+--- AFTER all chmod examples ---
+total 12
+-rw------- 1 ubuntu ubuntu 15 Dec 12 10:07 private.txt
+-rw-r--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 sample.txt
+-rwxr-xr-x 1 ubuntu ubuntu 44 Dec 12 10:07 test_script.sh
+
+How to read ls -l, example: -rwxr-xr--
+  first char '-' = regular file (d = directory)
+  next 3 chars   = owner permissions  (rwx)
+  next 3 chars   = group permissions  (r-x)
+  last 3 chars   = others permissions (r--)
+
+Try running the script file now (it has +x):
+I am a tiny test script.
+
+03_permissions_user_group.sh finished successfully.

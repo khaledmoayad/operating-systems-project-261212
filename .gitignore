@@ -1,0 +1,14 @@
+# Generated test data (recreated when the scripts run)
+subproject1/demo_data/
+subproject1/backups/
+subproject1/output/
+
+# Compiled build outputs (recreated by gcc / g++ / javac)
+subproject2/programs/c/main
+subproject2/programs/cpp/main
+subproject2/programs/java/*.class
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~

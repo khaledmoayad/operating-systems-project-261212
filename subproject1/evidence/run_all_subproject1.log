@@ -1,0 +1,400 @@
+######## evidence/01_directory_management.log ########
+=== 01 - Directory Management ===
+Current folder (pwd): /home/ubuntu/.t3/scratch/2026-12-12-project-4-operating-systems-261212-b050fb6e/OS_Project/subproject1
+Created: /home/ubuntu/os_project_demo
+Created subdirectories: documents/, pictures/, backup_demo/
+Created (relative path): ./demo_data/relative_demo
+
+Creating sample files...
+Sample files created in documents/
+
+Copying hello.txt to backup_demo/ ...
+Copy done: backup_demo/hello_copy.txt
+Moving notes.txt into pictures/ (as a move example) ...
+Moved.
+Renaming moved_notes.txt to renamed_notes.txt ...
+Renamed.
+
+Folder structure of /home/ubuntu/os_project_demo:
+(tree is not installed, using find + ls -R instead)
+/home/ubuntu/os_project_demo
+/home/ubuntu/os_project_demo/backup_demo
+/home/ubuntu/os_project_demo/backup_demo/hello_copy.txt
+/home/ubuntu/os_project_demo/documents
+/home/ubuntu/os_project_demo/documents/hello.txt
+/home/ubuntu/os_project_demo/documents/temp_delete_me.txt
+/home/ubuntu/os_project_demo/pictures
+/home/ubuntu/os_project_demo/pictures/renamed_notes.txt
+
+/home/ubuntu/os_project_demo:
+backup_demo
+documents
+pictures
+
+/home/ubuntu/os_project_demo/backup_demo:
+hello_copy.txt
+
+/home/ubuntu/os_project_demo/documents:
+hello.txt
+temp_delete_me.txt
+
+/home/ubuntu/os_project_demo/pictures:
+renamed_notes.txt
+
+Folder structure of ./demo_data/relative_demo (relative path):
+./demo_data/relative_demo:
+backup_demo
+documents
+pictures
+
+./demo_data/relative_demo/backup_demo:
+
+./demo_data/relative_demo/documents:
+hello_relative.txt
+
+./demo_data/relative_demo/pictures:
+
+Removing only the designated test file temp_delete_me.txt ...
+Removed: /home/ubuntu/os_project_demo/documents/temp_delete_me.txt
+
+Final contents:
+/home/ubuntu/os_project_demo:
+backup_demo
+documents
+pictures
+
+/home/ubuntu/os_project_demo/backup_demo:
+hello_copy.txt
+
+/home/ubuntu/os_project_demo/documents:
+hello.txt
+
+/home/ubuntu/os_project_demo/pictures:
+renamed_notes.txt
+
+01_directory_management.sh finished successfully.
+
+######## evidence/02_search_text_processing.log ########
+=== 02 - Search and Text Processing ===
+Sample files created in ./demo_data/text_demo:
+total 16
+-rw-rw-r-- 1 ubuntu ubuntu  39 Dec 12 10:07 fruit_list.txt
+-rw-rw-r-- 1 ubuntu ubuntu 118 Dec 12 10:07 linux_notes.txt
+-rw-rw-r-- 1 ubuntu ubuntu  55 Dec 12 10:07 readme.md
+-rw-rw-r-- 1 ubuntu ubuntu  48 Dec 12 10:07 students.txt
+
+--- find: all .txt files ---
+./demo_data/text_demo/fruit_list.txt
+./demo_data/text_demo/linux_notes.txt
+./demo_data/text_demo/students.txt
+--- find: a file named exactly students.txt ---
+./demo_data/text_demo/students.txt
+Number of .txt files: 3
+
+--- grep: lines containing 'Linux' (with file name and line number) ---
+1:Linux is an operating system.
+2:The Linux kernel is open source.
+4:Linux loves text files.
+
+--- grep -r: search recursively in the whole folder ---
+./demo_data/text_demo/linux_notes.txt:1:Linux is an operating system.
+./demo_data/text_demo/linux_notes.txt:2:The Linux kernel is open source.
+./demo_data/text_demo/linux_notes.txt:4:Linux loves text files.
+
+--- grep -i: case-insensitive search for 'sara' ---
+2:Sara
+4:Sara
+Matching lines for 'Linux': 3
+
+--- head: first 2 lines of linux_notes.txt ---
+Linux is an operating system.
+The Linux kernel is open source.
+
+--- tail: last 2 lines of linux_notes.txt ---
+Users run commands in a shell.
+Linux loves text files.
+
+--- sort: fruit_list.txt in alphabetical order ---
+apple
+apple
+apple
+banana
+banana
+cherry
+
+--- sort | uniq -c: unique items with counts ---
+      3 apple
+      2 banana
+      1 cherry
+
+--- wc: lines / words / characters in each .txt file ---
+  6   6  39 ./demo_data/text_demo/fruit_list.txt
+  4  21 118 ./demo_data/text_demo/linux_notes.txt
+  7   8  48 ./demo_data/text_demo/students.txt
+ 17  35 205 total
+
+--- pipe example: count lines containing 'apple' ---
+3
+
+Saving report to ./output/search_report.txt ...
+Report saved. Contents:
+Search and Text Processing Report
+Date: Sat Dec 12 10:07:34 UTC 2026
+
+Files found (*.txt):
+./demo_data/text_demo/fruit_list.txt
+./demo_data/text_demo/linux_notes.txt
+./demo_data/text_demo/students.txt
+
+Number of .txt files: 3
+
+Lines matching 'Linux':
+./demo_data/text_demo/linux_notes.txt:1:Linux is an operating system.
+./demo_data/text_demo/linux_notes.txt:2:The Linux kernel is open source.
+./demo_data/text_demo/linux_notes.txt:4:Linux loves text files.
+
+Matching lines count: 3
+
+Word counts (wc):
+  6   6  39 ./demo_data/text_demo/fruit_list.txt
+  4  21 118 ./demo_data/text_demo/linux_notes.txt
+  7   8  48 ./demo_data/text_demo/students.txt
+ 17  35 205 total
+
+Unique fruits with counts (sort | uniq -c | sort -nr):
+      3 apple
+      2 banana
+      1 cherry
+
+02_search_text_processing.sh finished successfully.
+
+######## evidence/03_permissions_user_group.log ########
+=== 03 - Permissions, Users and Groups ===
+
+--- Current user information ---
+whoami  (my username): ubuntu
+id      (user id + group ids): uid=1001(ubuntu) gid=1001(ubuntu) groups=1001(ubuntu),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),119(netdev),120(lxd),999(docker)
+groups  (my groups): ubuntu adm dialout cdrom floppy sudo audio dip video plugdev netdev lxd docker
+who     (who is logged in):
+users   (usernames logged in):
+
+Creating test files in ./demo_data/permissions_demo ...
+Created: sample.txt, test_script.sh
+
+--- BEFORE any chmod ---
+total 8
+-rw-rw-r-- 1 ubuntu ubuntu 38 Dec 12 10:07 sample.txt
+-rw-rw-r-- 1 ubuntu ubuntu 44 Dec 12 10:07 test_script.sh
+
+--- Example 1: chmod 644 (rw- r-- r--) - a normal text file ---
+
+chmod 644 ./demo_data/permissions_demo/sample.txt
+-rw-r--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 2: chmod 755 (rwx r-x r-x) - an executable script ---
+
+chmod 755 ./demo_data/permissions_demo/test_script.sh
+-rwxr-xr-x 1 ubuntu ubuntu 44 Dec 12 10:07 ./demo_data/permissions_demo/test_script.sh
+
+--- Example 3: chmod +x - add execute for everyone ---
+-rwxr-xr-x 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 4: chmod u+x - add execute for the owner only ---
+-rwxr--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 ./demo_data/permissions_demo/sample.txt
+
+--- Example 5: chmod 600 (rw- --- ---) - private file ---
+
+chmod 600 ./demo_data/permissions_demo/private.txt
+-rw------- 1 ubuntu ubuntu 15 Dec 12 10:07 ./demo_data/permissions_demo/private.txt
+
+--- AFTER all chmod examples ---
+total 12
+-rw------- 1 ubuntu ubuntu 15 Dec 12 10:07 private.txt
+-rw-r--r-- 1 ubuntu ubuntu 38 Dec 12 10:07 sample.txt
+-rwxr-xr-x 1 ubuntu ubuntu 44 Dec 12 10:07 test_script.sh
+
+How to read ls -l, example: -rwxr-xr--
+  first char '-' = regular file (d = directory)
+  next 3 chars   = owner permissions  (rwx)
+  next 3 chars   = group permissions  (r-x)
+  last 3 chars   = others permissions (r--)
+
+Try running the script file now (it has +x):
+I am a tiny test script.
+
+03_permissions_user_group.sh finished successfully.
+
+######## evidence/04_system_info.log ########
+=== 04 - System Information ===
+Report will be saved to: ./output/system_info_20261212_100734.txt
+
+--- whoami - current username ---
+ubuntu
+
+--- date - current date and time ---
+Sat Dec 12 10:07:34 UTC 2026
+
+--- hostname - computer name ---
+myvps-495943
+
+--- pwd - current working directory ---
+/home/ubuntu/.t3/scratch/2026-12-12-project-4-operating-systems-261212-b050fb6e/OS_Project/subproject1
+
+--- uname -a - kernel and OS info (all) ---
+Linux myvps-495943 6.8.0-1068-oracle #72~22.04.1-Ubuntu SMP Fri Nov 13 22:21:09 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+
+--- uname -r - kernel release/version only ---
+6.8.0-1068-oracle
+
+--- uptime - how long the system has been running ---
+ 10:07:34 up 7 days, 15:05,  1 user,  load average: 0.55, 1.24, 1.55
+
+--- df -h - disk space, human-readable ---
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.4G  5.1M  2.4G   1% /run
+efivarfs        256K  4.6K  252K   2% /sys/firmware/efi/efivars
+/dev/sda1       194G  183G   12G  95% /
+tmpfs            12G     0   12G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/sda15       98M  6.3M   92M   7% /boot/efi
+tmpfs           2.4G   44K  2.4G   1% /run/user/1001
+
+--- free -h - memory (RAM), human-readable ---
+               total        used        free      shared  buff/cache   available
+Mem:            23Gi       8.6Gi       3.0Gi       1.0Gi        11Gi        13Gi
+Swap:             0B          0B          0B
+
+--- ps aux - all running processes (first 20 lines on screen, all in report) ---
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.0 169232 12456 ?        Ss   Dec04   0:59 /lib/systemd/systemd --system --deserialize 125
+root           2  0.0  0.0      0     0 ?        S    Dec04   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    Dec04   0:00 [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-rcu_g]
+root           5  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-rcu_p]
+root           6  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-slub_]
+root           7  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-netns]
+root           9  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/0:0H-events_highpri]
+root          12  0.0  0.0      0     0 ?        I<   Dec04   0:00 [kworker/R-mm_pe]
+root          13  0.0  0.0      0     0 ?        I    Dec04   0:00 [rcu_tasks_rude_kthread]
+root          14  0.0  0.0      0     0 ?        I    Dec04   0:00 [rcu_tasks_trace_kthread]
+root          15  0.0  0.0      0     0 ?        S    Dec04   1:38 [ksoftirqd/0]
+root          16  0.0  0.0      0     0 ?        I    Dec04  10:24 [rcu_sched]
+root          17  0.0  0.0      0     0 ?        S    Dec04   0:07 [migration/0]
+root          18  0.0  0.0      0     0 ?        S    Dec04   0:00 [idle_inject/0]
+root          19  0.0  0.0      0     0 ?        S    Dec04   0:00 [cpuhp/0]
+root          20  0.0  0.0      0     0 ?        S    Dec04   0:00 [cpuhp/1]
+root          21  0.0  0.0      0     0 ?        S    Dec04   0:00 [idle_inject/1]
+root          22  0.0  0.0      0     0 ?        S    Dec04   0:07 [migration/1]
+
+--- End of report ---
+Saved full report to: ./output/system_info_20261212_100734.txt
+-rw-rw-r-- 1 ubuntu ubuntu 157K Dec 12 10:07 ./output/system_info_20261212_100734.txt
+
+04_system_info.sh finished successfully.
+
+######## evidence/05_backup_restore.log ########
+=== 05 - Backup and Restore ===
+Source folder : ./demo_data/backup_source
+Backup folder : ./backups
+Test source files ready in ./demo_data/backup_source
+
+Creating tar backup: ./backups/backup_20261212_100734.tar.gz
+Backup succeeded (exit code 0).
+
+Copying with cp to: ./backups/backup_copy_20261212_100734
+cp backup succeeded (exit code 0).
+
+Backups folder now contains:
+total 8.0K
+-rw-rw-r-- 1 ubuntu ubuntu  291 Dec 12 10:07 backup_20261212_100734.tar.gz
+drwxrwxr-x 3 ubuntu ubuntu 4.0K Dec 12 10:07 backup_copy_20261212_100734
+
+Contents of ./backups/backup_20261212_100734.tar.gz (tar -tzf):
+backup_source/
+backup_source/notes.txt
+backup_source/subfolder/
+backup_source/subfolder/inner.txt
+backup_source/data.txt
+
+Restoring selected file 'notes.txt' into ./demo_data/restore_demo ...
+Restore succeeded (exit code 0).
+
+Restored files:
+./demo_data/restore_demo/backup_source/notes.txt
+
+Content of restored notes.txt:
+Important notes for backup demo.
+Line two.
+
+05_backup_restore.sh finished successfully.
+=== 05 - Backup and Restore ===
+Source folder : ./demo_data/does_not_exist
+Backup folder : ./backups
+Error: source directory './demo_data/does_not_exist' does not exist. Nothing to back up.
+Hint: run without arguments to create/use the default test folder.
+
+######## evidence/06_menu_driven.log ########
+=== 06 - Menu-Driven Script ===
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Creating demo folder and sample files...
+Done. Files:
+./demo_data/menu_demo:
+delete_me.txt
+fruits.txt
+hello.txt
+subfolder
+
+./demo_data/menu_demo/subfolder:
+inner.txt
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Word to search (default Linux): Searching for 'Linux' in ./demo_data/menu_demo ...
+./demo_data/menu_demo/hello.txt:2:Linux is mentioned here.
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Invalid choice: '9'. Please enter a number from the menu.
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Goodbye!
+06_menu_driven.sh finished.
+=== 06 - Menu-Driven Script ===
+Non-interactive mode: running choice '99' once.
+Invalid choice: '99'. Please enter a number from the menu.
+

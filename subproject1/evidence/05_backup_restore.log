@@ -1,0 +1,39 @@
+=== 05 - Backup and Restore ===
+Source folder : ./demo_data/backup_source
+Backup folder : ./backups
+Test source files ready in ./demo_data/backup_source
+
+Creating tar backup: ./backups/backup_20261212_100734.tar.gz
+Backup succeeded (exit code 0).
+
+Copying with cp to: ./backups/backup_copy_20261212_100734
+cp backup succeeded (exit code 0).
+
+Backups folder now contains:
+total 8.0K
+-rw-rw-r-- 1 ubuntu ubuntu  291 Dec 12 10:07 backup_20261212_100734.tar.gz
+drwxrwxr-x 3 ubuntu ubuntu 4.0K Dec 12 10:07 backup_copy_20261212_100734
+
+Contents of ./backups/backup_20261212_100734.tar.gz (tar -tzf):
+backup_source/
+backup_source/notes.txt
+backup_source/subfolder/
+backup_source/subfolder/inner.txt
+backup_source/data.txt
+
+Restoring selected file 'notes.txt' into ./demo_data/restore_demo ...
+Restore succeeded (exit code 0).
+
+Restored files:
+./demo_data/restore_demo/backup_source/notes.txt
+
+Content of restored notes.txt:
+Important notes for backup demo.
+Line two.
+
+05_backup_restore.sh finished successfully.
+=== 05 - Backup and Restore ===
+Source folder : ./demo_data/does_not_exist
+Backup folder : ./backups
+Error: source directory './demo_data/does_not_exist' does not exist. Nothing to back up.
+Hint: run without arguments to create/use the default test folder.

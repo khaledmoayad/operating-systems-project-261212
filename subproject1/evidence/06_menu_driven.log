@@ -1,0 +1,63 @@
+=== 06 - Menu-Driven Script ===
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Creating demo folder and sample files...
+Done. Files:
+./demo_data/menu_demo:
+delete_me.txt
+fruits.txt
+hello.txt
+subfolder
+
+./demo_data/menu_demo/subfolder:
+inner.txt
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Word to search (default Linux): Searching for 'Linux' in ./demo_data/menu_demo ...
+./demo_data/menu_demo/hello.txt:2:Linux is mentioned here.
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Invalid choice: '9'. Please enter a number from the menu.
+
+----- Main Menu -----
+1) Create demo folder and sample files
+2) List demo files
+3) Search a word in demo files (grep)
+4) Show system info (whoami / date / uptime / df)
+5) Backup demo folder (tar, date-based name)
+6) Delete a test file safely (asks for confirmation)
+7) Permissions demo (chmod + ls -l)
+0) Exit
+---------------------
+Enter your choice: Goodbye!
+06_menu_driven.sh finished.
+=== 06 - Menu-Driven Script ===
+Non-interactive mode: running choice '99' once.
+Invalid choice: '99'. Please enter a number from the menu.

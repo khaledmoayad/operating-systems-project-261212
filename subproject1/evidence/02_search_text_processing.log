@@ -1,0 +1,92 @@
+=== 02 - Search and Text Processing ===
+Sample files created in ./demo_data/text_demo:
+total 16
+-rw-rw-r-- 1 ubuntu ubuntu  39 Dec 12 10:07 fruit_list.txt
+-rw-rw-r-- 1 ubuntu ubuntu 118 Dec 12 10:07 linux_notes.txt
+-rw-rw-r-- 1 ubuntu ubuntu  55 Dec 12 10:07 readme.md
+-rw-rw-r-- 1 ubuntu ubuntu  48 Dec 12 10:07 students.txt
+
+--- find: all .txt files ---
+./demo_data/text_demo/fruit_list.txt
+./demo_data/text_demo/linux_notes.txt
+./demo_data/text_demo/students.txt
+--- find: a file named exactly students.txt ---
+./demo_data/text_demo/students.txt
+Number of .txt files: 3
+
+--- grep: lines containing 'Linux' (with file name and line number) ---
+1:Linux is an operating system.
+2:The Linux kernel is open source.
+4:Linux loves text files.
+
+--- grep -r: search recursively in the whole folder ---
+./demo_data/text_demo/linux_notes.txt:1:Linux is an operating system.
+./demo_data/text_demo/linux_notes.txt:2:The Linux kernel is open source.
+./demo_data/text_demo/linux_notes.txt:4:Linux loves text files.
+
+--- grep -i: case-insensitive search for 'sara' ---
+2:Sara
+4:Sara
+Matching lines for 'Linux': 3
+
+--- head: first 2 lines of linux_notes.txt ---
+Linux is an operating system.
+The Linux kernel is open source.
+
+--- tail: last 2 lines of linux_notes.txt ---
+Users run commands in a shell.
+Linux loves text files.
+
+--- sort: fruit_list.txt in alphabetical order ---
+apple
+apple
+apple
+banana
+banana
+cherry
+
+--- sort | uniq -c: unique items with counts ---
+      3 apple
+      2 banana
+      1 cherry
+
+--- wc: lines / words / characters in each .txt file ---
+  6   6  39 ./demo_data/text_demo/fruit_list.txt
+  4  21 118 ./demo_data/text_demo/linux_notes.txt
+  7   8  48 ./demo_data/text_demo/students.txt
+ 17  35 205 total
+
+--- pipe example: count lines containing 'apple' ---
+3
+
+Saving report to ./output/search_report.txt ...
+Report saved. Contents:
+Search and Text Processing Report
+Date: Sat Dec 12 10:07:34 UTC 2026
+
+Files found (*.txt):
+./demo_data/text_demo/fruit_list.txt
+./demo_data/text_demo/linux_notes.txt
+./demo_data/text_demo/students.txt
+
+Number of .txt files: 3
+
+Lines matching 'Linux':
+./demo_data/text_demo/linux_notes.txt:1:Linux is an operating system.
+./demo_data/text_demo/linux_notes.txt:2:The Linux kernel is open source.
+./demo_data/text_demo/linux_notes.txt:4:Linux loves text files.
+
+Matching lines count: 3
+
+Word counts (wc):
+  6   6  39 ./demo_data/text_demo/fruit_list.txt
+  4  21 118 ./demo_data/text_demo/linux_notes.txt
+  7   8  48 ./demo_data/text_demo/students.txt
+ 17  35 205 total
+
+Unique fruits with counts (sort | uniq -c | sort -nr):
+      3 apple
+      2 banana
+      1 cherry
+
+02_search_text_processing.sh finished successfully.

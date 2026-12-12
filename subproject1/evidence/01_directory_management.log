@@ -1,0 +1,74 @@
+=== 01 - Directory Management ===
+Current folder (pwd): /home/ubuntu/.t3/scratch/2026-12-12-project-4-operating-systems-261212-b050fb6e/OS_Project/subproject1
+Created: /home/ubuntu/os_project_demo
+Created subdirectories: documents/, pictures/, backup_demo/
+Created (relative path): ./demo_data/relative_demo
+
+Creating sample files...
+Sample files created in documents/
+
+Copying hello.txt to backup_demo/ ...
+Copy done: backup_demo/hello_copy.txt
+Moving notes.txt into pictures/ (as a move example) ...
+Moved.
+Renaming moved_notes.txt to renamed_notes.txt ...
+Renamed.
+
+Folder structure of /home/ubuntu/os_project_demo:
+(tree is not installed, using find + ls -R instead)
+/home/ubuntu/os_project_demo
+/home/ubuntu/os_project_demo/backup_demo
+/home/ubuntu/os_project_demo/backup_demo/hello_copy.txt
+/home/ubuntu/os_project_demo/documents
+/home/ubuntu/os_project_demo/documents/hello.txt
+/home/ubuntu/os_project_demo/documents/temp_delete_me.txt
+/home/ubuntu/os_project_demo/pictures
+/home/ubuntu/os_project_demo/pictures/renamed_notes.txt
+
+/home/ubuntu/os_project_demo:
+backup_demo
+documents
+pictures
+
+/home/ubuntu/os_project_demo/backup_demo:
+hello_copy.txt
+
+/home/ubuntu/os_project_demo/documents:
+hello.txt
+temp_delete_me.txt
+
+/home/ubuntu/os_project_demo/pictures:
+renamed_notes.txt
+
+Folder structure of ./demo_data/relative_demo (relative path):
+./demo_data/relative_demo:
+backup_demo
+documents
+pictures
+
+./demo_data/relative_demo/backup_demo:
+
+./demo_data/relative_demo/documents:
+hello_relative.txt
+
+./demo_data/relative_demo/pictures:
+
+Removing only the designated test file temp_delete_me.txt ...
+Removed: /home/ubuntu/os_project_demo/documents/temp_delete_me.txt
+
+Final contents:
+/home/ubuntu/os_project_demo:
+backup_demo
+documents
+pictures
+
+/home/ubuntu/os_project_demo/backup_demo:
+hello_copy.txt
+
+/home/ubuntu/os_project_demo/documents:
+hello.txt
+
+/home/ubuntu/os_project_demo/pictures:
+renamed_notes.txt
+
+01_directory_management.sh finished successfully.
