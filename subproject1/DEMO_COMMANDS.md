@@ -120,3 +120,5 @@ Individual evidence logs:
 ./scripts/05_backup_restore.sh 2>&1 | tee evidence/05_backup_restore.log
 printf '1\n2\n0\n' | ./scripts/06_menu_driven.sh 2>&1 | tee evidence/06_menu_driven.log
 ```
+
+Verified by re-running every script and program on Ubuntu (see evidence logs).
