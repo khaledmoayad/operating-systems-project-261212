@@ -1,0 +1,56 @@
+=== Python (interpreted) ===
+$ python3 main.py
+Student Grade Average Calculator
+Name: Ahmed
+Marks: [85, 70, 60, 90, 75]
+Average: 76.00
+Result: Pass
+exit:0
+
+=== C (compiled) ===
+$ gcc main.c -o main && ./main
+Student Grade Average Calculator
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76.00
+Result: Pass
+exit:0
+
+=== C++ (compiled) ===
+$ g++ main.cpp -o main && ./main
+Student Grade Average Calculator
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76.00
+Result: Pass
+exit:0
+
+=== Java (bytecode + JVM) ===
+$ javac Main.java && java Main
+Student Grade Average Calculator
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76.00
+Result: Pass
+exit:0
+
+=== Bash (interpreted) ===
+$ bash script.sh
+Student Grade Average Calculator
+Hello, ubuntu!
+Today is: Sat Dec 12 10:07:41 UTC 2026
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76
+Result: Pass
+exit:0
+
+$ ./script.sh 85 70 60 90 75
+Student Grade Average Calculator
+Hello, ubuntu!
+Today is: Sat Dec 12 10:07:41 UTC 2026
+Name: Ahmed
+Marks: 85 70 60 90 75
+Average: 76
+Result: Pass
+exit:0
