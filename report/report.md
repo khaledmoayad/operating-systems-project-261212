@@ -301,7 +301,7 @@ OS_Project/
   README.md                     quick start + layout
   .gitignore                    generated data & build outputs excluded
   evidence/git_history.log      recorded Git/GitHub terminal session
-  report/                       this report (DOCX, PDF, Markdown)
+  report/                       this report (DOCX, PDF, Markdown) + screenshots/
   subproject1/
     scripts/01..06_*.sh         the six Bash scripts (executable)
     evidence/*.log              one real run log per script + combined log
@@ -313,7 +313,41 @@ OS_Project/
 GitHub: https://github.com/khaledmoayad/operating-systems-project-261212
 ```
 
-# Appendix B - AI-use declaration (mandatory)
+# Appendix B - Screenshot evidence (real terminal captures)
+
+The screenshots below are real captures of a Tilix terminal window on Ubuntu (14 December 2026) taken while the submitted scripts and programs were actually running. They are not diagrams and not AI-generated images; they complement the full text logs in subproject1/evidence/, subproject2/evidence/, and evidence/git_history.log. Longer outputs scroll, so each shot shows the final screenful of its run, ending with the script's success message where applicable.
+
+![Figure 1 - Script 01: directory/file management (absolute + relative paths, copy/move/rename, safe removal).](screenshots/01_directory_management.png)
+
+*Figure 1 - Script 01: directory/file management (absolute + relative paths, copy/move/rename, safe removal).*
+
+![Figure 2 - Script 02: search/text processing and the saved search_report.txt (find/grep/sort/uniq/wc with pipes).](screenshots/02_search_text.png)
+
+*Figure 2 - Script 02: search/text processing and the saved search_report.txt (find/grep/sort/uniq/wc with pipes).*
+
+![Figure 3 - Script 03: chmod examples (644/755/+x/u+x/600) shown with ls -l before and after.](screenshots/03_permissions.png)
+
+*Figure 3 - Script 03: chmod examples (644/755/+x/u+x/600) shown with ls -l before and after.*
+
+![Figure 4 - Script 04 system information (whoami/date/hostname/pwd/uname/uptime/df/free), then Script 05 with a missing source folder (error message, exit code 1).](screenshots/04_system_info_and_backup_error_case.png)
+
+*Figure 4 - Script 04 system information (whoami/date/hostname/pwd/uname/uptime/df/free), then Script 05 with a missing source folder (error message, exit code 1).*
+
+![Figure 5 - Script 05: successful date-based tar + cp backup and restore of notes.txt.](screenshots/05_backup_restore.png)
+
+*Figure 5 - Script 05: successful date-based tar + cp backup and restore of notes.txt.*
+
+![Figure 6 - Subproject 2: Python, C (gcc), C++ (g++), Java (javac + JVM), and Bash programs - all compile/run and print Average 76 / Pass, plus the Bash Fail branch.](screenshots/06_all_five_programs.png)
+
+*Figure 6 - Subproject 2: Python, C (gcc), C++ (g++), Java (javac + JVM), and Bash programs - all compile/run and print Average 76 / Pass, plus the Bash Fail branch.*
+
+![Figure 7 - Git: status, log --oneline --graph --all (merge shown), branches, and the GitHub remote.](screenshots/07_git_history.png)
+
+*Figure 7 - Git: status, log --oneline --graph --all (merge shown), branches, and the GitHub remote.*
+
+Note on Figure 7: it was captured just before the screenshots folder itself was committed, which is why git status in that shot lists report/screenshots/ as untracked. The commit that adds the screenshots is the newest commit on main after it.
+
+# Appendix C - AI-use declaration (mandatory)
 
 | Declaration item | Team response |
 | --- | --- |
